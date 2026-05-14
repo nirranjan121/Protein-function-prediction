@@ -1,0 +1,14 @@
+# Web Framework
+flask
+
+# Machine Learning & Data Science
+tensorflow
+pandas
+scikit-learn
+numpy
+matplotlib
+joblib
+
+# Bioinformatics & API Calls
+biopython
+requests

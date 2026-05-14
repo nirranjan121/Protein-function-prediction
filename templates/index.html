@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Protein Function Predictor</title>
+    <!-- Add Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Protein Function Predictor</h1>
+        <p class="subtitle">Uses a tiered approach: high-identity alignment, PROSITE motif scanning, and a fallback CNN model to predict molecular function.</p>
+
+        <form action="/" method="post">
+            <label for="fasta_sequence">Enter FASTA Sequence:</label>
+            <textarea name="fasta_sequence" id="fasta_sequence" rows="8" placeholder=">MyProtein
+MTEITAAMVKELRESTGAGMMDCKNALSETNGDFDKAVQLLREKGLGKAAKKADRLAAEG..."></textarea>
+            <button type="submit">Predict Function</button>
+        </form>
+
+        {% if result %}
+        <div class="results {% if result.error %}error-box{% endif %}">
+            <h2>Prediction Results</h2>
+            {% if result.error %}
+                <p class="error">{{ result.error }}</p>
+            {% else %}
+                <div class="result-item">
+                    <p><strong>Predicted GO Term:</strong> <span class="highlight">{{ result.go_term }}</span></p>
+                </div>
+                <div class="result-item">
+                    <p><strong>Term Name:</strong> {{ result.term_name }}</p>
+                </div>
+                <div class="result-item">
+                    <p><strong>Definition:</strong> {{ result.definition }}</p>
+                </div>
+                <hr>
+                <div class="result-item">
+                    <p><strong>Prediction Method:</strong> <span class="highlight">{{ result.method }}</span></p>
+                </div>
+                <div class="result-item">
+                    <p><strong>Evidence:</strong> {{ result.evidence }}</p>
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

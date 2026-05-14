@@ -1,0 +1,27 @@
+# Environments
+venv/
+env/
+.env
+__pycache__/
+*.pyc
+*.pyo
+
+# Models and large assets
+# (Uncomment the line below if you don't want to push the models, but since it's a prediction repo, you might want to push them if they're <100MB)
+# saved_assets/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Datasets
+uniprot_sprot_exp.fasta
+uniprot_sprot_exp.txt
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
